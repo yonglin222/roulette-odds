@@ -494,12 +494,14 @@ details.mnote[open] summary{margin-bottom:4px}
       <div class="bg-ch" id="bgN" role="group" aria-label="돌리는 횟수"></div>
       <div><div class="bg-won"><span>계좌</span><b id="bgWon"></b></div><div class="bg-won"><span>투네이션</span><b id="bgToon"></b></div></div>
       <button type="button" class="bt pri" id="bgAsk">돌리기 요청하기</button>
+      <p id="bgShut" class="bg-msg" hidden>지금은 돌리기 요청을 잠깐 쉬고 있어요. 방송에서 말해 주세요.</p>
     </div>
     <div id="bgAskOn" style="display:contents">
       <b id="bgAskName"></b>
       <div><div class="bg-won"><span>계좌</span><b id="bgAskWon"></b></div><div class="bg-won"><span>투네이션</span><b id="bgAskToon"></b></div></div>
-      <ol class="bg-how" id="bgHow"><li>계좌나 투네이션 중 하나로 후원해 주세요.</li><li>계좌는 <b>보내는 사람 이름</b>에, 투네이션은 <b>텍스트 후원</b>의 메시지에 가방 코드 <b id="bgAskCode"></b>를 적어 주세요.</li><li>스트리머가 확인하면 방송에서 룰렛이 돌아가요.</li></ol>
+      <ol class="bg-how" id="bgHow"><li>계좌나 투네이션 중 하나로 후원해 주세요.</li><li>계좌는 <b>보내는 사람 이름</b>에, 투네이션은 <b>텍스트 후원</b>의 메시지에 가방 코드 <b id="bgAskCode"></b>를 적어 주세요.</li><li>스트리머가 확인하면 방송에서 룰렛이 돌아가요. 30분 안에 확인되지 않으면 요청이 닫힐 수 있어요.</li></ol>
       <p id="bgPaid" role="status" style="margin:0;font-weight:700" hidden>입금이 확인됐어요. 스트리머가 곧 방송에서 돌려 드려요.</p>
+      <p id="bgOther" class="bg-msg" hidden>다른 기기에서 보낸 요청이에요. 내가 보낸 게 아니면, 가방을 만든 기기에서 취소할 수 있어요.</p>
       <button type="button" class="bt" id="bgUnask">요청 취소</button>
     </div>
     <p class="bg-msg" id="bgAskMsg" role="alert" hidden></p>
@@ -530,8 +532,8 @@ details.mnote[open] summary{margin-bottom:4px}
   // 룰렛 종류마다 고를 수 있는 횟수가 다르다. 금액은 서버가 준 표를 그대로 보여 준다
   function won(){if(!bag)return;var L=bag.offers[kind==='ticket'?'ticket':'time'],o=L.filter(function(x){return x.n===cnt})[0]||L[0],N=$('bgN');cnt=o.n;N.textContent='';
     L.forEach(function(x){var b=el('button','bt',x.n+'번');b.type='button';b.dataset.v=x.n;b.setAttribute('aria-pressed',x.n===cnt);N.appendChild(b)});money(o,'bgWon','bgToon')}
-  function ask(b){var a=b.ask;$('bgAskNew').style.display=a?'none':'contents';$('bgAskOn').style.display=a?'contents':'none';won();
-    if(a){$('bgAskName').textContent=a.name;money(a,'bgAskWon','bgAskToon');$('bgAskCode').textContent=b.code;$('bgPaid').hidden=!a.paid;$('bgHow').hidden=$('bgUnask').hidden=a.paid}}
+  function ask(b){var a=b.ask;$('bgAskNew').style.display=a?'none':'contents';$('bgAskOn').style.display=a?'contents':'none';$('bgAsk').disabled=!!b.closed;$('bgShut').hidden=!b.closed;won();
+    if(a){$('bgAskName').textContent=a.name;money(a,'bgAskWon','bgAskToon');$('bgAskCode').textContent=b.code;$('bgPaid').hidden=!a.paid;$('bgHow').hidden=$('bgUnask').hidden=a.paid;$('bgOther').hidden=!a.other||a.paid}}
   function chips(id,f){$(id).onclick=function(e){var t=e.target.closest('button');if(!t)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===t)});f(t.dataset.v);won()}}
   function send(op,body){if(busy)return;busy=true;msg('bgAskMsg');call(op,body).then(show,function(e){msg('bgAskMsg',e.message);load()}).then(function(){busy=false;plan()})}
   function show(b){
