@@ -456,8 +456,33 @@ details.mnote[open] summary{margin-bottom:4px}
 #p-bag a.bt{display:flex;align-items:center;justify-content:center;text-decoration:none}
 #p-bag .bg-ok{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font-weight:500;cursor:pointer}#p-bag .bg-ok input{width:22px;height:22px;min-height:0;padding:0;flex:none;accent-color:var(--accent)}
 #p-bag .bg-pv summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;color:var(--mute)}#p-bag .bg-pv ul{margin:0;padding-left:18px;font-size:14px;display:grid;gap:6px}
+/* 2026-12-23 읽기 쉽게: 글씨를 키우고, 고르는 칸과 누르는 버튼을 다르게 */
+#p-bag{--soft:color-mix(in srgb,var(--fg) 72%,var(--mute));--edge:color-mix(in srgb,var(--mute) 55%,var(--line));font-size:16px}
+#p-bag .sub{font-size:15.5px;color:var(--soft)}#p-bag .note{font-size:14px;color:var(--soft)}#p-bag h2{font-size:26px;line-height:1.25}
+#p-bag .bg-st{margin:0 0 4px;gap:0}#p-bag .bg-st li{border:0;padding:0;font-size:14px;color:var(--soft);display:grid;justify-items:center;gap:6px;position:relative}
+#p-bag .bg-st li i{font-style:normal;font-weight:700;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:2px solid var(--edge);box-sizing:border-box;z-index:1}
+#p-bag .bg-st li+li:before{content:"";position:absolute;top:14px;right:50%;width:100%;height:2px;background:var(--edge)}
+#p-bag .bg-st .did i{background:var(--surface);border-color:var(--accent);color:var(--accent)}#p-bag .bg-st .did+li:before{background:var(--accent)}
+#p-bag .bg-st [aria-current]{color:var(--fg);font-weight:700}#p-bag .bg-st [aria-current] i{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+#p-bag input{border:2px solid var(--edge)}#p-bag .bt{border-color:var(--edge);font-size:16px}#p-bag .bt.pri{border-color:var(--accent)}
+#p-bag .bg-top{gap:12px}#p-bag .bg-id{display:flex;align-items:center;justify-content:space-between;gap:12px}#p-bag .bg-id>div{min-width:0}#p-bag .bg-id h2{font-size:20px;overflow-wrap:anywhere}#p-bag .bg-id p{margin:2px 0 0;display:flex;align-items:baseline;gap:8px;color:var(--soft)}#p-bag .bg-id p b{font-family:var(--display);font-weight:400;font-size:34px;line-height:1.2;color:var(--accent)}
+#p-bag .bg-id .bt{flex:none}#p-bag .bg-tx{display:flex;gap:20px}#p-bag .bg-tx button{flex:none;min-height:44px;padding:0;border:0;background:none;color:var(--fg);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+#p-bag .bg-q{margin:8px 0 -6px;font-size:17px;font-weight:700}
+#p-bag .bg-ch{gap:10px}#p-bag .bg-ch button{min-height:58px;padding:8px 4px;border:2px solid var(--edge);background:var(--bg);font-size:17px;line-height:1.3}#p-bag .bg-ch button small{display:block;font-size:13.5px;font-weight:500;color:var(--soft)}
+#p-bag .bg-ch [aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 26%,var(--surface));color:var(--fg);box-shadow:none}#p-bag .bg-ch [aria-pressed="true"] small{color:var(--fg)}#p-bag .bg-ch [aria-pressed="true"]:before{content:"✓ ";color:var(--accent);font-weight:700}
+#p-bag .bg-pay{position:sticky;bottom:0;margin:8px -18px -20px;padding:12px 18px 14px;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:18px;background:var(--surface);border-top:2px solid var(--edge);border-radius:0 0 14px 14px;display:grid;gap:10px}
+#p-bag .bg-won{align-items:center}#p-bag .bg-won span{font-size:16px;font-weight:700}#p-bag .bg-won b{font-size:30px;line-height:1.2;color:var(--warn)}
+#p-bag .bg-pay .bg-won{display:grid;gap:0}#p-bag .bg-pay .bg-won span{font-size:14px;color:var(--soft)}#p-bag .bg-pay .bg-won b{font-size:26px;white-space:nowrap}#p-bag .bg-pay .bg-msg{grid-column:1/-1;order:-1;font-size:15px}#p-bag #bgAsk{min-height:56px;font-size:20px;padding-inline:8px}
+#p-bag{word-break:keep-all}#p-bag #bgSt{scroll-margin-top:72px}#p-bag .bg-top{padding-bottom:10px;gap:6px}
+#p-bag .bg-box{display:grid;gap:8px;padding:16px;border-radius:12px;background:var(--bg)}#p-bag .bg-box .bg-ln{display:flex;justify-content:space-between;gap:12px}#p-bag .bg-box .bg-ln span{color:var(--soft)}#p-bag .bg-box .bg-won{border-top:1px solid var(--edge);padding-top:8px}
+#p-bag .bg-how{list-style:none;padding:0;counter-reset:h;gap:22px}#p-bag .bg-how li{counter-increment:h;display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:12px;row-gap:10px}#p-bag .bg-how li:before{content:counter(h);width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--accent-fg);font-weight:700;display:grid;place-items:center}
+#p-bag .bg-how li>*{grid-column:2}#p-bag .bg-how li>b:first-child{font-size:17px;line-height:1.45;align-self:center}#p-bag .bg-how small{font-size:14px;color:var(--soft)}
+#p-bag .bg-ac{padding:12px 14px}#p-bag .bg-ac b{font-size:20px}#p-bag .bg-ac .bgC{font-family:var(--display);font-weight:400;font-size:34px;line-height:1.2;color:var(--accent)}#p-bag .bg-ac .bt{flex:none}
+#p-bag .bg-it small,#p-bag .bg-log,#p-bag .bg-log time{font-size:15px;color:var(--soft)}#p-bag .bg-log{color:var(--fg)}
+#bgItemsC{scroll-margin-top:80px}
+@media(max-width:420px){#p-bag .bg-st li{font-size:13px}#p-bag .bg-ch{gap:8px}#p-bag .bg-ch button{font-size:16px}#p-bag .bg-ch button small{font-size:13px}#p-bag .bg-ac .bt{padding-inline:12px}#p-bag #bgAc{flex-direction:column;align-items:stretch}}
 </style>
-<ol class="bg-st" id="bgSt" aria-label="룰렛 돌리는 순서"><li>1 가방 만들기</li><li>2 룰렛 고르기</li><li>3 후원하기</li><li>4 방송 보기</li></ol>
+<ol class="bg-st" id="bgSt" aria-label="룰렛 돌리는 순서"><li><i>1</i>가방 만들기</li><li><i>2</i>룰렛 고르기</li><li><i>3</i>후원하기</li><li><i>4</i>방송 보기</li></ol>
 <div id="bgOut">
   <section class="card">
     <div><h2>내 가방 만들기</h2><p class="sub">룰렛을 돌리려면 가방이 먼저 있어야 해요. 뽑은 시참권이 여기에 모여요. 처음 한 번만 만들면 돼요.</p></div>
@@ -487,39 +512,43 @@ details.mnote[open] summary{margin-bottom:4px}
   </section>
 </div>
 <div id="bgIn" hidden>
-  <section class="card">
-    <div><h2 id="bgWho"></h2><p class="sub">내 가방 코드예요. 후원할 때 이 두 글자를 적어요.</p></div>
-    <div class="bg-code" id="bgMine"></div>
-    <div class="bg-line"><button type="button" class="bt pri" id="bgCopy">코드 복사</button><button type="button" class="bt" id="bgExit">다른 가방 열기</button></div>
+  <section class="card bg-top">
+    <div class="bg-id"><div><h2 id="bgWho"></h2><p>가방 코드 <b id="bgMine"></b></p></div><button type="button" class="bt" id="bgCopy">코드 복사</button></div>
+    <div class="bg-tx"><button type="button" id="bgJump" hidden>가방에 든 것 보기</button><button type="button" id="bgExit">다른 가방 열기</button></div>
   </section>
   <section class="card">
     <div><h2 id="bgH">룰렛 고르기</h2><p class="sub" id="bgHs"></p></div>
     <div id="bgAskNew" style="display:contents">
-      <div class="bg-ch" id="bgKind" role="group" aria-label="룰렛 종류"><button type="button" class="bt" data-v="ticket" aria-pressed="true">시참권</button><button type="button" class="bt" data-v="add" aria-pressed="false">시간 추가</button><button type="button" class="bt" data-v="sub" aria-pressed="false">시간 감소</button></div>
-      <div class="bg-ch" id="bgN" role="group" aria-label="돌리는 횟수"></div>
+      <p class="bg-q" id="bgQ1">어떤 룰렛을 돌릴까요?</p>
+      <div class="bg-ch" id="bgKind" role="group" aria-labelledby="bgQ1"><button type="button" class="bt" data-v="ticket" aria-pressed="true">시참권<small>같이 게임하기</small></button><button type="button" class="bt" data-v="add" aria-pressed="false">시간 추가<small>방송 늘리기</small></button><button type="button" class="bt" data-v="sub" aria-pressed="false">시간 감소<small>방송 줄이기</small></button></div>
+      <p class="bg-q" id="bgQ2">어떻게 후원할까요?</p>
+      <div class="bg-ch" data-pay role="group" aria-labelledby="bgQ2"><button type="button" class="bt" data-v="bank">계좌</button><button type="button" class="bt" data-v="toon">투네이션</button><button type="button" class="bt" data-v="chz">치지직</button></div>
+      <p class="bg-q" id="bgQ3">몇 번 돌릴까요?</p>
+      <div class="bg-ch" id="bgN" role="group" aria-labelledby="bgQ3"></div>
       <div class="bg-line" id="bgSets" hidden><button type="button" class="bt" id="bgMinus" style="flex:0 0 64px" aria-label="묶음 줄이기">−</button><div style="flex:1;display:flex;align-items:center;gap:8px"><b style="white-space:nowrap">10번 ×</b><input id="bgSetN" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="묶음 수" style="flex:1;min-width:0;text-align:center;font-weight:700"></div><button type="button" class="bt" id="bgPlus" style="flex:0 0 64px" aria-label="묶음 늘리기">+</button></div>
       <p class="note" id="bgSetT" role="status" style="margin:0;text-align:center"></p>
-      <div class="bg-ch" data-pay role="group" aria-label="후원 방법"><button type="button" class="bt" data-v="bank">계좌</button><button type="button" class="bt" data-v="toon">투네이션</button><button type="button" class="bt" data-v="chz">치지직</button></div>
-      <div class="bg-won" role="status"><span>보낼 금액</span><b id="bgWon"></b></div>
-      <p class="bg-msg" id="bgWonM" hidden></p>
-      <button type="button" class="bt pri" id="bgAsk">룰렛 돌리기</button>
-      <p class="note" style="margin:0;text-align:center">누르면 후원하는 방법이 나와요.</p>
-      <p id="bgShut" class="bg-msg" hidden>지금은 돌리기 요청을 잠깐 쉬고 있어요. 방송에서 말해 주세요.</p>
+      <div class="bg-pay">
+        <div class="bg-won" role="status"><span>보낼 금액</span><b id="bgWon"></b></div>
+        <p class="bg-msg" id="bgWonM" hidden></p>
+        <button type="button" class="bt pri" id="bgAsk">룰렛 돌리기</button>
+        <p id="bgShut" class="bg-msg" hidden>지금은 돌리기 요청을 잠깐 쉬고 있어요. 방송에서 말해 주세요.</p>
+      </div>
     </div>
     <div id="bgAskOn" style="display:contents">
-      <b id="bgAskName"></b>
-      <div id="bgPayBox" style="display:contents"><div class="bg-ch" data-pay role="group" aria-label="후원 방법"><button type="button" class="bt" data-v="bank">계좌</button><button type="button" class="bt" data-v="toon">투네이션</button><button type="button" class="bt" data-v="chz">치지직</button></div><div class="bg-won" role="status"><span>보낼 금액</span><b id="bgAskWon"></b></div><p class="bg-msg" id="bgAskWonM" hidden></p></div>
-      <div class="bg-ac" id="bgAc"><div><small>보내실 계좌</small><b id="bgAcb"></b><small id="bgAch"></small></div><button type="button" class="bt" id="bgAcp">계좌 복사</button></div>
-      <div class="bg-ac" id="bgCc"><div><small id="bgCh"></small><b class="bgC"></b></div><button type="button" class="bt" id="bgCcp">코드 복사</button></div>
-      <a class="bt pri" id="bgGo" target="_blank" rel="noopener noreferrer" hidden></a>
-      <ol class="bg-how" id="bgHow"><li data-how="bank">은행 앱에서 위 계좌와 <b class="bgW"></b>을 넣어요.</li><li data-how="bank"><b>보내는 사람 이름</b>을 지우고 <b class="bgC"></b>만 적은 뒤 보내요.<small>은행 앱에 따라 "받는 분에게 표시"나 "받는 분 통장 표시"라고 적혀 있어요.</small></li><li data-how="toon">투네이션에서 <b>텍스트 후원</b>을 골라요.</li><li data-how="toon">금액은 <b class="bgW"></b>, 메시지에는 <b class="bgC"></b>만 적고 후원해요.</li><li data-how="chz">치지직 방송에서 <b>채팅 후원</b>을 골라요.</li><li data-how="chz">금액은 <b class="bgW"></b>, 메시지에는 <b class="bgC"></b>만 적고 후원해요.</li><li>방송을 봐요. 후원이 확인되면 룰렛이 돌아가요.<small>30분 안에 확인되지 않으면 요청이 닫힐 수 있어요.</small></li></ol>
+      <div class="bg-box"><div class="bg-ln"><span>룰렛</span><b id="bgAskName"></b></div><div class="bg-ln" id="bgVia"><span>후원 방법</span><b></b></div><div id="bgPayBox" style="display:contents"><div class="bg-ch" id="bgPayCh" data-pay role="group" aria-label="후원 방법"><button type="button" class="bt" data-v="bank">계좌</button><button type="button" class="bt" data-v="toon">투네이션</button><button type="button" class="bt" data-v="chz">치지직</button></div><div class="bg-won" role="status"><span>보낼 금액</span><b id="bgAskWon"></b></div><p class="bg-msg" id="bgAskWonM" hidden></p></div></div>
+      <ol class="bg-how" id="bgHow">
+        <li><b id="bgS1"></b><div class="bg-ac" id="bgAc"><div><b id="bgAcb"></b><small id="bgAch"></small></div><button type="button" class="bt" id="bgAcp">계좌 복사</button></div><a class="bt pri" id="bgGo" target="_blank" rel="noopener noreferrer" hidden></a></li>
+        <li><b id="bgCh"></b><div class="bg-ac"><div><b class="bgC"></b></div><button type="button" class="bt" id="bgCcp">코드 복사</button></div><small data-how="bank">은행 앱에 따라 "받는 분에게 표시"나 "받는 분 통장 표시"라고 적혀 있어요.</small></li>
+        <li><b>방송을 봐요. 후원이 확인되면 룰렛이 돌아가요.</b><small>30분 안에 확인되지 않으면 요청이 닫힐 수 있어요.</small></li>
+      </ol>
       <p id="bgPaid" role="status" style="margin:0;font-weight:700" hidden>곧 방송에서 룰렛이 돌아가요. 결과는 아래 가방에 들어와요.</p>
       <p id="bgOther" class="bg-msg" hidden>다른 기기에서 보낸 요청이에요. 내가 보낸 게 아니면, 가방을 만든 기기에서 취소할 수 있어요.</p>
+      <p class="note" id="bgViaN" style="margin:0;text-align:center">후원 방법을 바꾸려면 요청을 취소하고 다시 골라 주세요.</p>
       <button type="button" class="bt" id="bgUnask">요청 취소</button>
     </div>
     <p class="bg-msg" id="bgAskMsg" role="alert" hidden></p>
   </section>
-  <section class="card">
+  <section class="card" id="bgItemsC">
     <div><h2>가방에 든 것</h2><p class="sub" id="bgSum"></p></div>
     <p class="bg-msg" id="bgMsg" role="alert" hidden></p>
     <div id="bgItems"></div>
@@ -549,11 +578,11 @@ details.mnote[open] summary{margin-bottom:4px}
   // 계좌는 룰렛 확률 페이지의 "계좌 후원" 칸에 적힌 것을 그대로 보여 준다
   function acct(){var b=$('acb'),h=$('ach'),t=b?b.textContent.trim():'';$('bgAcb').textContent=t;$('bgAch').textContent=h?h.textContent:'';return t}
   // 룰렛 종류마다 고를 수 있는 횟수가 다르다. 금액은 서버가 준 표를 그대로 보여 준다
-  function won(){if(!bag)return;var L=bag.offers[kind==='ticket'?'ticket':'time'],o=L.filter(function(x){return x.n===cnt})[0]||L[0],N=$('bgN');cnt=o.n;N.textContent='';
-    L.forEach(function(x){var b=el('button','bt',x.n+'번');b.type='button';b.dataset.v=x.n;b.setAttribute('aria-pressed',x.n===cnt);N.appendChild(b)});var k=cnt===10?sets:1;$('bgSets').hidden=$('bgSetT').hidden=cnt!==10||!bag.maxSets;if(document.activeElement!==$('bgSetN'))$('bgSetN').value=sets;$('bgSetT').textContent='모두 '+sets*10+'번';$('bgMinus').disabled=sets<=1;$('bgPlus').disabled=sets>=bag.maxSets;var ok=money({won:o.won*k,toon:o.toon*k,cheese:(o.cheese||0)*k},'bgWon');if(!ok)$('bgWonM').textContent+=' 횟수를 늘리거나 다른 방법을 골라 주세요.';$('bgAsk').disabled=!!bag.closed||!ok}
+  function won(){if(!bag)return;var L=bag.offers[kind==='ticket'?'ticket':'time'],P=PAY[pay],Y=L.filter(function(x){return x[P[0]]}),o=Y.filter(function(x){return x.n===cnt})[0]||Y[0]||L[0],N=$('bgN');cnt=o.n;N.textContent='';
+    L.forEach(function(x){var b=el('button','bt',x.n+'번'),q=PAY[pay],m=x[q[0]];b.appendChild(el('small','',m?m.toLocaleString()+q[1]:'선택 불가'));b.disabled=!m;b.type='button';b.dataset.v=x.n;b.setAttribute('aria-pressed',x.n===cnt);N.appendChild(b)});var k=cnt===10?sets:1;$('bgSets').hidden=$('bgSetT').hidden=cnt!==10||!bag.maxSets;if(document.activeElement!==$('bgSetN'))$('bgSetN').value=sets;$('bgSetT').textContent='모두 '+sets*10+'번';$('bgMinus').disabled=sets<=1;$('bgPlus').disabled=sets>=bag.maxSets;var ok=money({won:o.won*k,toon:o.toon*k,cheese:(o.cheese||0)*k},'bgWon');if(ok&&Y.length<L.length)msg('bgWonM',P[2]);$('bgAsk').disabled=!!bag.closed||!ok}
   var LINK={toon:['a[href*="toon.at/donate"]','투네이션 열기'],chz:['a[href*="chzzk.naver.com"]','치지직 방송 열기']};
-  function ask(b){var a=b.ask;step4(a?a.paid?4:3:2);$('bgH').textContent=a?a.paid?'후원이 확인됐어요':'이제 후원해 주세요':'룰렛 고르기';$('bgHs').textContent=a?a.paid?'방송을 봐 주세요.':'아직 룰렛이 돌지 않았어요. 후원이 확인돼야 돌아가요.':'돌릴 룰렛과 횟수, 후원 방법을 골라요.';$('bgAskNew').style.display=a?'none':'contents';$('bgAskOn').style.display=a?'contents':'none';$('bgShut').hidden=!b.closed;won();
-    if(a){$('bgAskName').textContent=a.name;var ok=money(a,'bgAskWon');if(!ok)$('bgAskWonM').textContent+=' 다른 방법을 골라 주세요.';$('bgPayBox').style.display=a.paid?'none':'contents';$('bgAc').hidden=!acct()||a.paid||pay!=='bank';each('.bgC',function(c){c.textContent=b.code});$('bgPaid').hidden=!a.paid;$('bgUnask').hidden=a.paid;$('bgHow').hidden=a.paid||!ok;$('bgOther').hidden=!a.other||a.paid;$('bgCc').hidden=a.paid||!ok;$('bgCh').textContent=pay==='bank'?'보내는 사람 이름에 적을 글자':'후원 메시지에 적을 글자';each('.bgW',function(w){w.textContent=$('bgAskWon').textContent});var L=LINK[pay],h=L&&document.querySelector(L[0]);$('bgGo').hidden=!h||a.paid||!ok;if(h){$('bgGo').href=h.href;$('bgGo').textContent=L[1]}}}
+  function ask(b){var a=b.ask;step4(a?a.paid?4:3:2);$('bgH').textContent=a?a.paid?'후원이 확인됐어요':'이제 후원해 주세요':'룰렛 고르기';$('bgHs').textContent=a?a.paid?'방송을 봐 주세요.':'아직 룰렛이 돌지 않았어요. 후원이 확인돼야 돌아가요.':'세 가지를 고르고 "룰렛 돌리기"를 누르면 후원하는 방법이 나와요.';$('bgAskNew').style.display=a?'none':'contents';$('bgAskOn').style.display=a?'contents':'none';$('bgShut').hidden=!b.closed;won();
+    if(a){var lock=!!PAY[a.pay];if(lock)pay=a.pay;$('bgVia').hidden=!lock;$('bgVia').lastChild.textContent={bank:'계좌',toon:'투네이션',chz:'치지직'}[pay];$('bgPayCh').hidden=lock;$('bgViaN').hidden=!lock||a.paid;$('bgAskName').textContent=a.name;var ok=money(a,'bgAskWon');if(!ok)$('bgAskWonM').textContent+=' 다른 방법을 골라 주세요.';$('bgPayBox').style.display=a.paid?'none':'contents';$('bgAc').hidden=!acct()||a.paid||pay!=='bank';each('.bgC',function(c){c.textContent=b.code});$('bgPaid').hidden=!a.paid;$('bgUnask').hidden=a.paid;$('bgHow').hidden=a.paid||!ok;$('bgOther').hidden=!a.other||a.paid;var W=$('bgAskWon').textContent;$('bgS1').textContent={bank:'은행 앱에 이 계좌와 '+W+'을 넣어요.',toon:'투네이션을 열고 텍스트 후원에 '+W+'을 넣어요.',chz:'치지직 방송을 열고 채팅 후원에 '+W+'를 넣어요.'}[pay];$('bgCh').textContent=pay==='bank'?'보내는 사람 이름을 지우고 이 코드만 적은 뒤 보내요.':'후원 메시지에 이 코드만 적고 보내요.';var L=LINK[pay],h=L&&document.querySelector(L[0]);$('bgGo').hidden=!h||a.paid||!ok;if(h){$('bgGo').href=h.href;$('bgGo').textContent=L[1]}}}
   function chips(id,f){$(id).onclick=function(e){var t=e.target.closest('button');if(!t)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===t)});f(t.dataset.v);won()}}
   function send(op,body){if(busy)return;busy=true;msg('bgAskMsg');call(op,body).then(function(b){show(b);if(op==='ask'&&b&&b.ask)$('bgH').scrollIntoView({block:'start'})},function(e){msg('bgAskMsg',e.message);load()}).then(function(){busy=false;plan()})}
   function show(b){
@@ -563,6 +592,7 @@ details.mnote[open] summary{margin-bottom:4px}
     ask(b);$('bgWho').textContent=b.nick+'님의 가방';$('bgMine').textContent=b.code;
     var left=b.items.reduce(function(a,i){return a+(i.type==='count'?i.left:0)},0);
     $('bgSum').textContent=b.items.length?'사용하기를 누르면 스트리머에게 요청이 가요.':'아직 비어 있어요. 룰렛에서 시참권을 뽑으면 여기에 들어와요.';
+    $('bgJump').hidden=!b.items.length;
     var box=$('bgItems');box.textContent='';
     // 1판, 2판처럼 판 수가 있는 것은 "시참 5판" 한 줄로 합친다. 누르면 가장 적게 남은 것부터 1판씩 쓴다. 나머지는 똑같은 것끼리 묶는다
     var gs=[],cs=b.items.filter(function(i){return i.type==='count'}).sort(function(x,y){return x.left-y.left});
@@ -587,13 +617,13 @@ details.mnote[open] summary{margin-bottom:4px}
   $('bgSetN').oninput=function(){var v=parseInt(this.value,10);sets=Math.min(bag.maxSets,Math.max(1,v||1));won()};$('bgSetN').onblur=function(){this.value=sets};$('bgSetN').onfocus=function(){this.select()};
   $('bgMinus').onclick=function(){step(-1)};$('bgPlus').onclick=function(){step(1)};
   chips('bgKind',function(v){kind=v});chips('bgN',function(v){cnt=+v;setTimeout(function(){var b=document.querySelector('#bgN [aria-pressed="true"]');if(b)b.focus()},0)});
-  each('[data-pay]',function(g){g.onclick=function(e){var t=e.target.closest('button');if(!t||!bag)return;pay=t.dataset.v;put('yb_pay',pay);ask(bag)}});
-  $('bgAsk').onclick=function(){var k=cnt===10?sets:1;send('ask',{code:bag.code,kind:kind,n:cnt,sets:k,dev:dev()})};
+  each('[data-pay]',function(g){g.onclick=function(e){var t=e.target.closest('button');if(!t||!bag||bag.ask&&bag.ask.pay)return;pay=t.dataset.v;put('yb_pay',pay);ask(bag)}});
+  $('bgAsk').onclick=function(){var k=cnt===10?sets:1;send('ask',{code:bag.code,kind:kind,n:cnt,sets:k,pay:pay,dev:dev()})};
   $('bgUnask').onclick=function(){send('unask',{code:bag.code,askId:bag.ask.id,dev:dev()})};
-  $('bgRe').onclick=pick;
+  $('bgRe').onclick=pick;$('bgJump').onclick=function(){$('bgItemsC').scrollIntoView({block:'start'})};
   $('bgNew').onsubmit=function(e){e.preventDefault();if(busy)return;var n=$('bgNick').value.trim();if(!n){msg('bgNewMsg','닉네임을 적어 주세요');$('bgNick').focus();return}
     if(!$('bgAgree').checked){msg('bgNewMsg','개인정보 안내를 읽고 동의에 체크해 주세요');$('bgAgree').focus();return}
-    busy=true;msg('bgNewMsg');call('create',{nick:n,code:$('bgPick').textContent,dev:dev(),agree:true}).then(show,function(x){msg('bgNewMsg',x.message)}).then(function(){busy=false;plan()})};
+    busy=true;msg('bgNewMsg');call('create',{nick:n,code:$('bgPick').textContent,dev:dev(),agree:true}).then(function(b){show(b);$('bgSt').scrollIntoView({block:'start'})},function(x){msg('bgNewMsg',x.message)}).then(function(){busy=false;plan()})};
   $('bgOpen').onsubmit=function(e){e.preventDefault();msg('bgOpenMsg');var c=$('bgCode').value.replace(/\s/g,'').normalize('NFC');if(!c){msg('bgOpenMsg','가방 코드를 적어 주세요');return}call('open',{code:c}).then(show,function(x){msg('bgOpenMsg',x.message)}).then(plan)};
   $('bgExit').onclick=function(){$('bgCode').value='';msg('bgOpenMsg');show(null)};
   $('bgCopy').onclick=function(){copy(this,bag.code,'코드 복사')};$('bgAcp').onclick=function(){copy(this,acct(),'계좌 복사')};$('bgCcp').onclick=function(){copy(this,bag.code,'코드 복사')};
