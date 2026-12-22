@@ -492,6 +492,8 @@ details.mnote[open] summary{margin-bottom:4px}
     <div id="bgAskNew" style="display:contents">
       <div class="bg-ch" id="bgKind" role="group" aria-label="룰렛 종류"><button type="button" class="bt" data-v="ticket" aria-pressed="true">시참권</button><button type="button" class="bt" data-v="add" aria-pressed="false">시간 추가</button><button type="button" class="bt" data-v="sub" aria-pressed="false">시간 감소</button></div>
       <div class="bg-ch" id="bgN" role="group" aria-label="돌리는 횟수"></div>
+      <div class="bg-line" id="bgSets" hidden><button type="button" class="bt" id="bgMinus" style="flex:0 0 64px" aria-label="묶음 줄이기">−</button><div style="flex:1;display:flex;align-items:center;gap:8px"><b style="white-space:nowrap">10번 ×</b><input id="bgSetN" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="묶음 수" style="flex:1;min-width:0;text-align:center;font-weight:700"></div><button type="button" class="bt" id="bgPlus" style="flex:0 0 64px" aria-label="묶음 늘리기">+</button></div>
+      <p class="note" id="bgSetT" role="status" style="margin:0;text-align:center"></p>
       <div><div class="bg-won"><span>계좌</span><b id="bgWon"></b></div><div class="bg-won"><span>투네이션</span><b id="bgToon"></b></div></div>
       <button type="button" class="bt pri" id="bgAsk">돌리기 요청하기</button>
       <p id="bgShut" class="bg-msg" hidden>지금은 돌리기 요청을 잠깐 쉬고 있어요. 방송에서 말해 주세요.</p>
@@ -517,7 +519,7 @@ details.mnote[open] summary{margin-bottom:4px}
 <script>
 (function(){
   var API='https://yongrin-bag.dalbit-family.workers.dev';   // 인터넷에 올릴 때 서버 주소를 넣는 자리
-  var $=function(i){return document.getElementById(i)},bag=null,timer=0,busy=false,mem={},kind='ticket',cnt=1,hot=0;
+  var $=function(i){return document.getElementById(i)},bag=null,timer=0,busy=false,mem={},kind='ticket',cnt=1,sets=1,hot=0;
   // 룰렛 확률 페이지의 버튼: 가방이 있으면 "열기"로 바꾼다
   function goBtn(){var a=document.querySelector('.bg-go'),c=get('yb_code');if(!a)return;a.firstChild.textContent=c?'내 가방 열기':'내 가방 만들기';a.lastChild.textContent=c?'가방 코드 '+c:'뽑은 시참권을 모아 두고 쓸 수 있어요'}
   document.querySelector('.bg-go').addEventListener('click',function(){setTimeout(function(){scrollTo(0,0)},0)});
@@ -531,7 +533,7 @@ details.mnote[open] summary{margin-bottom:4px}
   function money(o,w,t){$(w).textContent=o.won.toLocaleString()+'원';$(t).textContent=o.toon?o.toon.toLocaleString()+'원':'1,000원부터';$(t).style.fontSize=o.toon?'':'16px'}
   // 룰렛 종류마다 고를 수 있는 횟수가 다르다. 금액은 서버가 준 표를 그대로 보여 준다
   function won(){if(!bag)return;var L=bag.offers[kind==='ticket'?'ticket':'time'],o=L.filter(function(x){return x.n===cnt})[0]||L[0],N=$('bgN');cnt=o.n;N.textContent='';
-    L.forEach(function(x){var b=el('button','bt',x.n+'번');b.type='button';b.dataset.v=x.n;b.setAttribute('aria-pressed',x.n===cnt);N.appendChild(b)});money(o,'bgWon','bgToon')}
+    L.forEach(function(x){var b=el('button','bt',x.n+'번');b.type='button';b.dataset.v=x.n;b.setAttribute('aria-pressed',x.n===cnt);N.appendChild(b)});var k=cnt===10?sets:1;$('bgSets').hidden=$('bgSetT').hidden=cnt!==10||!bag.maxSets;if(document.activeElement!==$('bgSetN'))$('bgSetN').value=sets;$('bgSetT').textContent='모두 '+sets*10+'번';$('bgMinus').disabled=sets<=1;$('bgPlus').disabled=sets>=bag.maxSets;money({won:o.won*k,toon:o.toon*k},'bgWon','bgToon')}
   function ask(b){var a=b.ask;$('bgAskNew').style.display=a?'none':'contents';$('bgAskOn').style.display=a?'contents':'none';$('bgAsk').disabled=!!b.closed;$('bgShut').hidden=!b.closed;won();
     if(a){$('bgAskName').textContent=a.name;money(a,'bgAskWon','bgAskToon');$('bgAskCode').textContent=b.code;$('bgPaid').hidden=!a.paid;$('bgHow').hidden=$('bgUnask').hidden=a.paid;$('bgOther').hidden=!a.other||a.paid}}
   function chips(id,f){$(id).onclick=function(e){var t=e.target.closest('button');if(!t)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===t)});f(t.dataset.v);won()}}
@@ -561,8 +563,11 @@ details.mnote[open] summary{margin-bottom:4px}
   function plan(){clearTimeout(timer);timer=setTimeout(function(){(seen()&&!busy?load():Promise.resolve()).then(plan)},bag&&(bag.ask||Date.now()<hot||bag.items.some(function(i){return i.waiting}))?5000:30000)}
   function seen(){return !document.hidden&&document.querySelector('.wrap').dataset.view==='bag'}
   function enter(){if(!seen())return;if(bag){load();return}var c=get('yb_code');if(c)call('open',{code:c}).then(show,function(e){if(e.status===400)show(null);else{show(null);put('yb_code',c);msg('bgOpenMsg',e.message)}});else show(null)}
+  function step(d){sets=Math.min(bag.maxSets,Math.max(1,sets+d));$('bgSetN').value=sets;won()}
+  $('bgSetN').oninput=function(){var v=parseInt(this.value,10);sets=Math.min(bag.maxSets,Math.max(1,v||1));won()};$('bgSetN').onblur=function(){this.value=sets};$('bgSetN').onfocus=function(){this.select()};
+  $('bgMinus').onclick=function(){step(-1)};$('bgPlus').onclick=function(){step(1)};
   chips('bgKind',function(v){kind=v});chips('bgN',function(v){cnt=+v;setTimeout(function(){var b=document.querySelector('#bgN [aria-pressed="true"]');if(b)b.focus()},0)});
-  $('bgAsk').onclick=function(){send('ask',{code:bag.code,kind:kind,n:cnt,dev:dev()})};
+  $('bgAsk').onclick=function(){var k=cnt===10?sets:1;if(k>1&&!confirm('10번씩 '+k+'묶음, 모두 '+k*10+'번이에요.\n계좌 '+$('bgWon').textContent+', 투네이션 '+$('bgToon').textContent+'\n요청할까요?'))return;send('ask',{code:bag.code,kind:kind,n:cnt,sets:k,dev:dev()})};
   $('bgUnask').onclick=function(){send('unask',{code:bag.code,askId:bag.ask.id,dev:dev()})};
   $('bgRe').onclick=pick;
   $('bgNew').onsubmit=function(e){e.preventDefault();if(busy)return;var n=$('bgNick').value.trim();if(!n){msg('bgNewMsg','닉네임을 적어 주세요');$('bgNick').focus();return}
