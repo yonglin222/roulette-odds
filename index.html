@@ -495,15 +495,17 @@ details.mnote[open] summary{margin-bottom:4px}
       <div class="bg-ch" id="bgN" role="group" aria-label="돌리는 횟수"></div>
       <div class="bg-line" id="bgSets" hidden><button type="button" class="bt" id="bgMinus" style="flex:0 0 64px" aria-label="묶음 줄이기">−</button><div style="flex:1;display:flex;align-items:center;gap:8px"><b style="white-space:nowrap">10번 ×</b><input id="bgSetN" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="묶음 수" style="flex:1;min-width:0;text-align:center;font-weight:700"></div><button type="button" class="bt" id="bgPlus" style="flex:0 0 64px" aria-label="묶음 늘리기">+</button></div>
       <p class="note" id="bgSetT" role="status" style="margin:0;text-align:center"></p>
-      <div><div class="bg-won"><span>계좌</span><b id="bgWon"></b></div><div class="bg-won"><span>투네이션</span><b id="bgToon"></b></div><div class="bg-won"><span>치지직</span><b id="bgChz"></b></div></div>
+      <div class="bg-ch" data-pay role="group" aria-label="후원 방법"><button type="button" class="bt" data-v="bank">계좌</button><button type="button" class="bt" data-v="toon">투네이션</button><button type="button" class="bt" data-v="chz">치지직</button></div>
+      <div class="bg-won" role="status"><span>보낼 금액</span><b id="bgWon"></b></div>
+      <p class="bg-msg" id="bgWonM" hidden></p>
       <button type="button" class="bt pri" id="bgAsk">룰렛 돌리기</button>
       <p id="bgShut" class="bg-msg" hidden>지금은 돌리기 요청을 잠깐 쉬고 있어요. 방송에서 말해 주세요.</p>
     </div>
     <div id="bgAskOn" style="display:contents">
       <b id="bgAskName"></b>
-      <div><div class="bg-won"><span>계좌</span><b id="bgAskWon"></b></div><div class="bg-won"><span>투네이션</span><b id="bgAskToon"></b></div><div class="bg-won"><span>치지직</span><b id="bgAskChz"></b></div></div>
+      <div id="bgPayBox" style="display:contents"><div class="bg-ch" data-pay role="group" aria-label="후원 방법"><button type="button" class="bt" data-v="bank">계좌</button><button type="button" class="bt" data-v="toon">투네이션</button><button type="button" class="bt" data-v="chz">치지직</button></div><div class="bg-won" role="status"><span>보낼 금액</span><b id="bgAskWon"></b></div><p class="bg-msg" id="bgAskWonM" hidden></p></div>
       <div class="bg-ac" id="bgAc"><div><small>보내실 계좌</small><b id="bgAcb"></b><small id="bgAch"></small></div><button type="button" class="bt" id="bgAcp">계좌 복사</button></div>
-      <ol class="bg-how" id="bgHow"><li>계좌 or 투네이션 or 치지직 중 하나로 후원해 주세요.</li><li>계좌는 <b>보내는 사람 이름</b>에, 투네이션은 <b>텍스트 후원</b> 메시지에, 치지직은 <b>채팅 후원</b> 메시지에 가방 코드 <b id="bgAskCode"></b>를 적어 주세요.</li><li>입금이 확인되면 방송에서 룰렛이 돌아가요. 30분 안에 확인되지 않으면 요청이 닫힐 수 있어요.</li></ol>
+      <ol class="bg-how" id="bgHow"><li data-how="bank">위 계좌로 보내실 때 <b>보내는 사람 이름</b>에 가방 코드 <b class="bgC"></b>만 적어 주세요.</li><li data-how="toon">투네이션 <b>텍스트 후원</b> 메시지에 가방 코드 <b class="bgC"></b>만 적어 주세요.</li><li data-how="chz">치지직 <b>채팅 후원</b> 메시지에 가방 코드 <b class="bgC"></b>만 적어 주세요.</li><li>입금이 확인되면 방송에서 룰렛이 돌아가요. 30분 안에 확인되지 않으면 요청이 닫힐 수 있어요.</li></ol>
       <p id="bgPaid" role="status" style="margin:0;font-weight:700" hidden>입금이 확인됐어요. 스트리머가 곧 방송에서 돌려 드려요.</p>
       <p id="bgOther" class="bg-msg" hidden>다른 기기에서 보낸 요청이에요. 내가 보낸 게 아니면, 가방을 만든 기기에서 취소할 수 있어요.</p>
       <button type="button" class="bt" id="bgUnask">요청 취소</button>
@@ -515,7 +517,7 @@ details.mnote[open] summary{margin-bottom:4px}
     <p class="bg-msg" id="bgMsg" role="alert" hidden></p>
     <div id="bgItems"></div>
   </section>
-  <section class="card"><h2>기록</h2><ul class="bg-log" id="bgLog"></ul></section>
+  <section class="card"><h2>이 가방의 기록</h2><ul class="bg-log" id="bgLog"></ul></section>
   <section class="card"><div><h2>가방 지우기</h2><p class="sub">닉네임과 기록, 가방에 든 것이 모두 사라져요. 되돌릴 수 없어요.</p></div><button type="button" class="bt" id="bgDel">가방 지우기</button><p class="bg-msg" id="bgDelMsg" role="alert" hidden></p></section>
 </div>
 <script>
@@ -532,14 +534,17 @@ details.mnote[open] summary{margin-bottom:4px}
   function msg(id,t){var e=$(id);e.textContent=t||'';e.hidden=!t}
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
   function pick(){msg('bgNewMsg');return call('suggest').then(function(r){$('bgPick').textContent=r.code},function(e){msg('bgNewMsg',e.message)})}
-  function money(o,w,t,z){function f(i,v,u,m){$(i).textContent=v?v.toLocaleString()+u:m;$(i).style.fontSize=v?'':'16px'}f(w,o.won,'원','');f(t,o.toon,'원','1,000원부터');f(z,o.cheese,'치즈','1,000치즈부터')}
+  // 후원 방법 하나만 골라 그 금액만 보여 준다. 고른 방법은 이 기기에 기억한다. 다른 방법으로 보내도 서버가 알아본다
+  var PAY={bank:['won','원',''],toon:['toon','원','투네이션은 1,000원부터 후원할 수 있어요.'],chz:['cheese','치즈','치지직은 1,000치즈부터 후원할 수 있어요.']},pay=PAY[get('yb_pay')]?get('yb_pay'):'bank';
+  function each(q,f){[].forEach.call(document.querySelectorAll('#p-bag '+q),f)}
+  function money(o,i){var p=PAY[pay],v=o[p[0]];$(i).textContent=v?v.toLocaleString()+p[1]:'-';msg(i+'M',v?'':p[2]);each('[data-pay] button',function(b){b.setAttribute('aria-pressed',b.dataset.v===pay)});each('[data-how]',function(l){l.hidden=l.dataset.how!==pay});return !!v}
   // 계좌는 룰렛 확률 페이지의 "계좌 후원" 칸에 적힌 것을 그대로 보여 준다
   function acct(){var b=$('acb'),h=$('ach'),t=b?b.textContent.trim():'';$('bgAcb').textContent=t;$('bgAch').textContent=h?h.textContent:'';return t}
   // 룰렛 종류마다 고를 수 있는 횟수가 다르다. 금액은 서버가 준 표를 그대로 보여 준다
   function won(){if(!bag)return;var L=bag.offers[kind==='ticket'?'ticket':'time'],o=L.filter(function(x){return x.n===cnt})[0]||L[0],N=$('bgN');cnt=o.n;N.textContent='';
-    L.forEach(function(x){var b=el('button','bt',x.n+'번');b.type='button';b.dataset.v=x.n;b.setAttribute('aria-pressed',x.n===cnt);N.appendChild(b)});var k=cnt===10?sets:1;$('bgSets').hidden=$('bgSetT').hidden=cnt!==10||!bag.maxSets;if(document.activeElement!==$('bgSetN'))$('bgSetN').value=sets;$('bgSetT').textContent='모두 '+sets*10+'번';$('bgMinus').disabled=sets<=1;$('bgPlus').disabled=sets>=bag.maxSets;money({won:o.won*k,toon:o.toon*k,cheese:(o.cheese||0)*k},'bgWon','bgToon','bgChz')}
-  function ask(b){var a=b.ask;$('bgAskNew').style.display=a?'none':'contents';$('bgAskOn').style.display=a?'contents':'none';$('bgAsk').disabled=!!b.closed;$('bgShut').hidden=!b.closed;won();
-    if(a){$('bgAskName').textContent=a.name;money(a,'bgAskWon','bgAskToon','bgAskChz');$('bgAc').hidden=!acct()||a.paid;$('bgAskCode').textContent=b.code;$('bgPaid').hidden=!a.paid;$('bgHow').hidden=$('bgUnask').hidden=a.paid;$('bgOther').hidden=!a.other||a.paid}}
+    L.forEach(function(x){var b=el('button','bt',x.n+'번');b.type='button';b.dataset.v=x.n;b.setAttribute('aria-pressed',x.n===cnt);N.appendChild(b)});var k=cnt===10?sets:1;$('bgSets').hidden=$('bgSetT').hidden=cnt!==10||!bag.maxSets;if(document.activeElement!==$('bgSetN'))$('bgSetN').value=sets;$('bgSetT').textContent='모두 '+sets*10+'번';$('bgMinus').disabled=sets<=1;$('bgPlus').disabled=sets>=bag.maxSets;var ok=money({won:o.won*k,toon:o.toon*k,cheese:(o.cheese||0)*k},'bgWon');if(!ok)$('bgWonM').textContent+=' 횟수를 늘리거나 다른 방법을 골라 주세요.';$('bgAsk').disabled=!!bag.closed||!ok}
+  function ask(b){var a=b.ask;$('bgAskNew').style.display=a?'none':'contents';$('bgAskOn').style.display=a?'contents':'none';$('bgShut').hidden=!b.closed;won();
+    if(a){$('bgAskName').textContent=a.name;var ok=money(a,'bgAskWon');if(!ok)$('bgAskWonM').textContent+=' 다른 방법을 골라 주세요.';$('bgPayBox').style.display=a.paid?'none':'contents';$('bgAc').hidden=!acct()||a.paid||pay!=='bank';each('.bgC',function(c){c.textContent=b.code});$('bgPaid').hidden=!a.paid;$('bgUnask').hidden=a.paid;$('bgHow').hidden=a.paid||!ok;$('bgOther').hidden=!a.other||a.paid}}
   function chips(id,f){$(id).onclick=function(e){var t=e.target.closest('button');if(!t)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===t)});f(t.dataset.v);won()}}
   function send(op,body){if(busy)return;busy=true;msg('bgAskMsg');call(op,body).then(show,function(e){msg('bgAskMsg',e.message);load()}).then(function(){busy=false;plan()})}
   function show(b){
@@ -548,13 +553,15 @@ details.mnote[open] summary{margin-bottom:4px}
     if(!b){if($('bgPick').textContent==='··')pick();return}
     ask(b);$('bgWho').textContent=b.nick+'님의 가방';$('bgMine').textContent=b.code;
     var left=b.items.reduce(function(a,i){return a+(i.type==='count'?i.left:0)},0);
-    $('bgSum').textContent=b.items.length?(left?'남은 판이 모두 '+left+'판이에요.':'사용하기를 누르면 스트리머에게 요청이 가요.'):'아직 비어 있어요. 룰렛에서 시참권을 뽑으면 여기에 들어와요.';
+    $('bgSum').textContent=b.items.length?'사용하기를 누르면 스트리머에게 요청이 가요.':'아직 비어 있어요. 룰렛에서 시참권을 뽑으면 여기에 들어와요.';
     var box=$('bgItems');box.textContent='';
-    // 똑같은 아이템은 한 줄로 묶어서 "1판 ×5"로 보여 준다
-    var gs=[];b.items.forEach(function(i){var k=[i.name,i.left,i.state,i.waiting].join("|"),g=gs.filter(function(x){return x.k===k})[0];if(g)g.n++;else gs.push({k:k,n:1,i:i})});
+    // 1판, 2판처럼 판 수가 있는 것은 "시참 5판" 한 줄로 합친다. 누르면 가장 적게 남은 것부터 1판씩 쓴다. 나머지는 똑같은 것끼리 묶는다
+    var gs=[],cs=b.items.filter(function(i){return i.type==='count'}).sort(function(x,y){return x.left-y.left});
+    if(cs.length)gs.push({n:1,i:{id:cs[0].id,name:'시참 '+left+'판',type:'count',state:'have',waiting:cs.some(function(i){return i.waiting})}});
+    b.items.forEach(function(i){if(i.type==='count')return;var k=[i.name,i.left,i.state,i.waiting].join("|"),g=gs.filter(function(x){return x.k===k})[0];if(g)g.n++;else gs.push({k:k,n:1,i:i})});
     gs.forEach(function(g){var i=g.i;
       var r=el('div','bg-it'),t=el('div');t.appendChild(el('b','',i.name+(g.n>1?' ×'+g.n:'')));
-      t.appendChild(el('small','',i.type==='count'?'남은 판 '+i.left*g.n:i.state==='using'?'스트리머가 수락했어요':'한 번 사용할 수 있어요'));r.appendChild(t);
+      t.appendChild(el('small','',i.type==='count'?'한 번에 1판씩 사용해요':i.state==='using'?'스트리머가 수락했어요':'한 번 사용할 수 있어요'));r.appendChild(t);
       var u=el('button','bt'+(i.waiting||i.state==='using'?'':' pri'),i.state==='using'?'사용 중':i.waiting?'수락 기다리는 중':'사용하기');u.type='button';u.disabled=i.waiting||i.state==='using';
       u.setAttribute('aria-label',i.name+' '+u.textContent);
       u.onclick=function(){if(busy)return;busy=true;u.disabled=true;msg('bgMsg');call('use',{code:b.code,itemId:i.id,dev:dev()}).then(show,function(e){msg('bgMsg',e.message);u.disabled=false;load()}).then(function(){busy=false;plan()})};
@@ -571,6 +578,7 @@ details.mnote[open] summary{margin-bottom:4px}
   $('bgSetN').oninput=function(){var v=parseInt(this.value,10);sets=Math.min(bag.maxSets,Math.max(1,v||1));won()};$('bgSetN').onblur=function(){this.value=sets};$('bgSetN').onfocus=function(){this.select()};
   $('bgMinus').onclick=function(){step(-1)};$('bgPlus').onclick=function(){step(1)};
   chips('bgKind',function(v){kind=v});chips('bgN',function(v){cnt=+v;setTimeout(function(){var b=document.querySelector('#bgN [aria-pressed="true"]');if(b)b.focus()},0)});
+  each('[data-pay]',function(g){g.onclick=function(e){var t=e.target.closest('button');if(!t||!bag)return;pay=t.dataset.v;put('yb_pay',pay);ask(bag)}});
   $('bgAsk').onclick=function(){var k=cnt===10?sets:1;send('ask',{code:bag.code,kind:kind,n:cnt,sets:k,dev:dev()})};
   $('bgUnask').onclick=function(){send('unask',{code:bag.code,askId:bag.ask.id,dev:dev()})};
   $('bgRe').onclick=pick;
