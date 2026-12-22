@@ -466,7 +466,7 @@ details.mnote[open] summary{margin-bottom:4px}
         <li><b>저장하지 않는 것:</b> 이름, 전화번호, 계좌번호, 후원 메시지. 입금 알림은 요청과 맞춰 볼 때만 잠깐 보고 저장하지 않아요. 접속 주소(IP)는 장난 요청을 막을 때 잠깐만 보고 저장하지 않아요.</li>
         <li><b>보관:</b> 가방을 지울 때까지예요. 1년 동안 안 쓴 빈 가방은 자동으로 지워요.</li>
         <li><b>저장하는 회사:</b> 미국 회사 Cloudflare의 서버에 저장돼요. 한국 밖에 저장될 수 있어요.</li>
-        <li><b>지우기:</b> 가방 맨 아래의 "가방 지우기"를 누르거나 스트리머에게 말해 주세요. 디스코드로도 받아요.</li>
+        <li><b>지우기:</b> 언제든 스트리머에게 방송이나 디스코드로 말해 주시면 지워 드려요.</li>
         <li>코드를 아는 사람은 누구나 가방을 볼 수 있어요. 닉네임 칸에 실제 이름이나 연락처를 적지 마세요.</li>
         <li>동의하지 않아도 룰렛은 이용할 수 있어요. 가방만 만들 수 없어요.</li></ul></details>
       <label class="bg-ok"><input type="checkbox" id="bgAgree"><span>만 14세 이상이고, 개인정보 안내에 동의해요</span></label>
@@ -518,7 +518,6 @@ details.mnote[open] summary{margin-bottom:4px}
     <div id="bgItems"></div>
   </section>
   <section class="card"><h2>이 가방의 기록</h2><ul class="bg-log" id="bgLog"></ul></section>
-  <section class="card"><div><h2>가방 지우기</h2><p class="sub">닉네임과 기록, 가방에 든 것이 모두 사라져요. 되돌릴 수 없어요.</p></div><button type="button" class="bt" id="bgDel">가방 지우기</button><p class="bg-msg" id="bgDelMsg" role="alert" hidden></p></section>
 </div>
 <script>
 (function(){
@@ -587,8 +586,6 @@ details.mnote[open] summary{margin-bottom:4px}
     busy=true;msg('bgNewMsg');call('create',{nick:n,code:$('bgPick').textContent,dev:dev(),agree:true}).then(show,function(x){msg('bgNewMsg',x.message)}).then(function(){busy=false;plan()})};
   $('bgOpen').onsubmit=function(e){e.preventDefault();msg('bgOpenMsg');var c=$('bgCode').value.replace(/\s/g,'').normalize('NFC');if(!c){msg('bgOpenMsg','가방 코드를 적어 주세요');return}call('open',{code:c}).then(show,function(x){msg('bgOpenMsg',x.message)}).then(plan)};
   $('bgExit').onclick=function(){$('bgCode').value='';msg('bgOpenMsg');show(null)};
-  $('bgDel').onclick=function(){if(busy||!bag||!confirm('가방을 정말 지울까요?'+(bag.items.length?'\n가방에 든 것 '+bag.items.length+'개도 함께 사라져요.':'')+'\n되돌릴 수 없어요.'))return;busy=true;msg('bgDelMsg');
-    call('remove',{code:bag.code,dev:dev()}).then(function(){show(null);pick();msg('bgOpenMsg','가방을 지웠어요');scrollTo(0,0)},function(e){msg('bgDelMsg',e.message)}).then(function(){busy=false;plan()})};
   $('bgCopy').onclick=function(){copy(this,bag.code,'코드 복사')};$('bgAcp').onclick=function(){copy(this,acct(),'계좌 복사')};
   function copy(b,v,name){function ok(){b.textContent='복사했어요';setTimeout(function(){b.textContent=name},1500)}
     function fb(){var t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();try{if(document.execCommand('copy'))ok()}catch(e){}t.remove()}
